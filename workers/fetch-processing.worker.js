@@ -6,7 +6,7 @@ const worker2 = new Worker(
   "fetch_processing",
   async (job) => {
     try {
-      if (job.name === "fetch_processing") {
+    if (job.name === "fetch_processing") {
         const { phoneNumber } = job.data;
         console.log("phoneNumber", phoneNumber);
 
@@ -14,9 +14,9 @@ const worker2 = new Worker(
 
         const result = await Record.aggregate([
 
-   {
-      $match:matchStage
-   },
+{
+    $match:matchStage
+},
 
 //    {
 //       $group:{
@@ -48,50 +48,41 @@ const worker2 = new Worker(
         records: [
 
         {
-          $project: {
-
+        $project: {
             _id: 0,
-
             phoneNumber: 1,
-
             speed: 1,
-
             timestamp: 1
-          }
         }
-      ],
+        }
+    ],
 
 
-      // SUMMARY
-      summary: [
+
+    total: [
 
         {
-          $group: {
-
+        $group: {
             _id: null,
-
             totalSpeed: {
-              $sum: "$speed"
-            },
-          }
+            $sum: "$speed"
+            }
         }
-      ]
+        }
+    ]
     }
 }
 
 ]);
 
-console.log(
-   " Result:",
-   JSON.stringify(result, null, 2)
-);
-      }
-    } catch (error) {
-      console.error("Error processing fetch:", error);
-      throw error;
+console.log(" Result:", JSON.stringify(result, null, 2));
     }
-  },
-  { connection }
+    } catch (error) {
+    console.error("Error processing fetch:", error);
+    throw error;
+    }
+},
+{ connection }
 );
 
 export default worker2;

@@ -12,10 +12,10 @@ const worker1 = new Worker(
 
     try {
 
-      if (job.name === "data_insertion") {
+    if (job.name === "data_insertion") {
 
         console.log(
-          "Processing records..."
+        "Processing records..."
         );
 
         let uniqueCount = 0;
@@ -27,105 +27,69 @@ const worker1 = new Worker(
 
         while (uniqueCount < 10000) {
 
-          for (
-            const base
-            of job.data.records
-          ) {
+        for (const base of job.data.records) {
 
             // I creating  a new record only I iterating phone numbers others are unique data setting
             const generatedRecord = {
 
-              phoneNumber:
-                base.phoneNumber,
+            phoneNumber:base.phoneNumber,
 
-              timestamp:
-                new Date(
-                  Date.now() + uniqueCount
-                ),
+            timestamp:new Date(Date.now() + uniqueCount),
 
-              speed:
-                Math.floor(
-                  Math.random() * 120
-                )
+              speed:Math.floor(Math.random() * 120)
             };
 
 
             // validate if record already exists
             const exists =
-              await Record.findOne({
-
-                phoneNumber:
-                  generatedRecord.phoneNumber,
-
-                timestamp:
-                  generatedRecord.timestamp
-
-              });
+            await Record.findOne({
+                phoneNumber:generatedRecord.phoneNumber,
+                timestamp:generatedRecord.timestamp
+            });
 
 
             if (exists) {
 
-              duplicateRecords.push(
-                generatedRecord
-              );
+            duplicateRecords.push(generatedRecord);
 
             } else {
-
-              uniqueRecords.push(
-                generatedRecord
-              );
-
-              uniqueCount++;
+            uniqueRecords.push(generatedRecord);
+            uniqueCount++;
             }
 
 
             if (uniqueCount >= 10000) {
-              break;
+            break;
             }
-          }
+        }
         }
 
 
         // INSERT UNIQUE
         if (uniqueRecords.length > 0) {
-
-          await Record.insertMany(
-
-            uniqueRecords,
-
-            {
-              ordered:false
+        await Record.insertMany( uniqueRecords, {
+            ordered:false
             }
+        );
 
-          );
-
-          console.log(
-            `${uniqueRecords.length}
-             unique inserted`
-          );
+        console.log(`${uniqueRecords.length} unique inserted`);
         }
 
 
         // INSERT DUPLICATES
         if (
-          duplicateRecords.length > 0
+        duplicateRecords.length > 0
         ) {
 
-          await DuplicateRecord.insertMany(
+        await DuplicateRecord.insertMany(
             duplicateRecords
-          );
+        );
 
-          console.log(
-            `${duplicateRecords.length}
-             duplicate inserted`
-          );
+        console.log(`${duplicateRecords.length} duplicate inserted`);
         }
 
 
-        console.log(
-          "Job completed"
-        );
-      }
+    }
 
     } catch (error) {
 
