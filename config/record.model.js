@@ -2,8 +2,7 @@ import mongoose from "mongoose";
 
 const recordSchema = new mongoose.Schema({
   phoneNumber: String,
-  date: String,
-  time: String,
+  timestamp: Date,
   speed: Number
 });
 
@@ -11,8 +10,7 @@ const recordSchema = new mongoose.Schema({
 recordSchema.index(
   {
     phoneNumber: 1,
-    date: 1,
-    time: 1
+    timestamp: 1
   },
   {
     unique: true

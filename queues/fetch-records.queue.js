@@ -1,6 +1,6 @@
 import { Queue } from "bullmq";
 import connection from "../config/redis.js";
 
-const queue = new Queue("fetch_processing", { connection });
+const fetchProcessingQueue = new Queue("fetch_processing", { connection });
 
-export default queue;
+export default fetchProcessingQueue;

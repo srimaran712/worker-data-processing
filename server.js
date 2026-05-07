@@ -3,6 +3,7 @@ import connectDB from './config/database.js';
 import { startScheduler } from './scheduler/scheduler.js';
 import worker1 from './workers/data-processing.worker.js';
 import worker2 from './workers/fetch-processing.worker.js';
+import router from './fetch-api.route.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -15,9 +16,10 @@ app.get('/', (req, res) => {
 
 // Connect to database
 connectDB();
+app.use('/api/workers', router);
 
 // Start scheduler
-startScheduler();
+//startScheduler();
 
 // Start workers
 worker1;

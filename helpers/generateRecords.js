@@ -9,15 +9,11 @@ export function generate10Records(){
       records.push({
          phoneNumber:`98765432${i}`,
 
-         date: currentTime
-                  .toISOString()
-                  .split("T")[0],
+        //  date: currentTime,
 
-         time: currentTime
-                  .toTimeString()
-                  .split(" ")[0],
+        //  time: currentTime,
 
-         speed: Math.floor(Math.random() * 120)
+        //  speed: Math.floor(Math.random() * 120)
       });
    }
 
