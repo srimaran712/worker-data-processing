@@ -7,8 +7,9 @@ const router = express.Router();
 
 router.get("/fetch", async (req, res) => {
   try {
+    const phoneNumber = req.query.phoneNumber;
     const job = await fetchProcessingQueue.add("fetch_processing", {
-      phoneNumber: req.query.phoneNumber,
+      phoneNumber: phoneNumber,
     });
     res.json({ jobId: job.id });
   } catch (error) {

@@ -7,37 +7,83 @@ const worker2 = new Worker(
   async (job) => {
     try {
       if (job.name === "fetch_processing") {
-        
-        const result =
- await Record.aggregate([
+        const { phoneNumber } = job.data;
+        console.log("phoneNumber", phoneNumber);
+
+        const matchStage= phoneNumber?{phoneNumber: phoneNumber}:{};
+
+        const result = await Record.aggregate([
 
    {
-      $match:{
-         phoneNumber
-      }
+      $match:matchStage
    },
 
-   {
-      $group:{
+//    {
+//       $group:{
 
-         _id:"$phoneNumber",
+//          _id:"$phoneNumber",
 
-         totalSpeed:{
-            $sum:"$speed"
-         },
+//          totalSpeed:{
+//             $sum:"$speed"
+//          },
 
-         totalDocuments:{
-            $sum:1
-         }
+//          totalDocuments:{
+//             $sum:1
+//          }
 
-      }
-   }
+//       }
+//    }
+// {
+//     $project:{
+//         _id:0,
+//         phoneNumber:"$phoneNumber",
+//         speed:1,
+//         timestamp:1,
+//         totalSpeed:1,
+//         totalDocuments:1
+//     }
+// }
+{
+    $facet:{
+        records: [
+
+        {
+          $project: {
+
+            _id: 0,
+
+            phoneNumber: 1,
+
+            speed: 1,
+
+            timestamp: 1
+          }
+        }
+      ],
+
+
+      // SUMMARY
+      summary: [
+
+        {
+          $group: {
+
+            _id: null,
+
+            totalSpeed: {
+              $sum: "$speed"
+            },
+          }
+        }
+      ]
+    }
+}
 
 ]);
 
 console.log(
-   "Analytics Result:",
-   result
+   " Result:",
+   JSON.stringify(result, null, 2)
 );
       }
     } catch (error) {
